@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-delicate-silence-a51cyfvc-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require&currentSchema=dh-money-db
+    username: neondb_owner
+    password: npg_d4HE9aDNJwAK
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: dh-money-db
+
+jwt:
+  secret: mySecretKey123456789012345678901234567890
+  expiration: 86400000
