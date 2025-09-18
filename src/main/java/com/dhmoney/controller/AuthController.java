@@ -3,13 +3,14 @@ package com.dhmoney.controller;
 import com.dhmoney.dto.AuthRequest;
 import com.dhmoney.dto.AuthResponse;
 import com.dhmoney.dto.LoginRequest;
+import com.dhmoney.dto.LogoutResponse;
 import com.dhmoney.dto.RegisterResponse;
 import com.dhmoney.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-import java.util.Map;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +41,8 @@ public class AuthController {
     @PostMapping("/logout")
     @Operation(summary = "User logout", description = "Logout user (client-side token invalidation)")
     @SecurityRequirement(name = "bearerAuth")
-    public ResponseEntity<Map<String, String>> logout() {
-        return ResponseEntity.ok(Map.of("message", "Logout successful"));
+    public ResponseEntity<LogoutResponse> logout(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7); // Remove "Bearer " prefix
+        return ResponseEntity.ok(new LogoutResponse("Logout successful", token));
     }
 }
