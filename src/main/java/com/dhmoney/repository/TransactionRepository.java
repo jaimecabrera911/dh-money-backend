@@ -10,4 +10,5 @@ import java.util.List;
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     List<Transaction> findByAccountIdAndType(Long accountId, String type);
     List<Transaction> findByAccountIdOrderByDatedDesc(Long accountId, Pageable pageable);
+    List<Transaction> findByAccountIdOrderByDatedDesc(Long accountId);
 }

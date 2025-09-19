@@ -85,4 +85,21 @@ public class TransactionService {
                 ))
                 .collect(Collectors.toList());
     }
+    
+    public List<TransactionResponse> getAllTransactionsByAccountId(Long accountId) {
+        List<Transaction> transactions = transactionRepository.findByAccountIdOrderByDatedDesc(accountId);
+        
+        return transactions.stream()
+                .map(transaction -> new TransactionResponse(
+                        transaction.getAccountId(),
+                        transaction.getAmount(),
+                        transaction.getDated().toString(),
+                        transaction.getDescription(),
+                        transaction.getDestination(),
+                        transaction.getId(),
+                        transaction.getOrigin(),
+                        transaction.getType()
+                ))
+                .collect(Collectors.toList());
+    }
 }

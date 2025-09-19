@@ -1,7 +1,9 @@
 package com.dhmoney.controller;
 
 import com.dhmoney.dto.AccountResponse;
+import com.dhmoney.dto.TransactionResponse;
 import com.dhmoney.service.AccountService;
+import com.dhmoney.service.TransactionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,6 +21,7 @@ import java.util.List;
 public class AccountController {
     
     private final AccountService accountService;
+    private final TransactionService transactionService;
     
     @GetMapping("/user/{userId}")
     @Operation(summary = "Get accounts by user ID", description = "Retrieve all accounts for a specific user")
@@ -32,5 +35,19 @@ public class AccountController {
     public ResponseEntity<AccountResponse> getAccountById(@PathVariable Long id) {
         AccountResponse account = accountService.getAccountById(id);
         return ResponseEntity.ok(account);
+    }
+    
+    @GetMapping("/{id}/activity")
+    @Operation(summary = "Get account activity", description = "Retrieve all transactions for an account ordered from most recent to oldest")
+    public ResponseEntity<List<TransactionResponse>> getAccountActivity(@PathVariable Long id) {
+        List<TransactionResponse> activity = transactionService.getAllTransactionsByAccountId(id);
+        return ResponseEntity.ok(activity);
+    }
+    
+    @GetMapping("/{id}/activity/{transactionId}")
+    @Operation(summary = "Get transaction detail", description = "Retrieve specific transaction details by transaction ID")
+    public ResponseEntity<TransactionResponse> getTransactionDetail(@PathVariable Long id, @PathVariable Long transactionId) {
+        TransactionResponse transaction = transactionService.getTransaction(id, transactionId);
+        return ResponseEntity.ok(transaction);
     }
 }
