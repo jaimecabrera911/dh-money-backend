@@ -40,7 +40,15 @@ public class GlobalExceptionHandler {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Invalid password"));
         }
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        if ("Access denied".equals(ex.getMessage())) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Access denied"));
+        }
+        if (ex.getMessage() != null && ex.getMessage().contains("already exists")) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", ex.getMessage()));
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of("error", ex.getMessage()));
     }
 }
